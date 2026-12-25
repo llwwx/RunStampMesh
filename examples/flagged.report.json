@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "runs": 1,
+    "flagged_runs": 1,
+    "required_fields": 2
+  },
+  "details": {
+    "reference_fingerprints": {
+      "deps": "1deaba3f72d6919491ad80835fa6afb4797f3c015336bb6c3b878d478f54dae8",
+      "seed": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+    },
+    "runs": [
+      {
+        "id": "bad",
+        "missing": [
+          "seed"
+        ],
+        "changed": [
+          "deps"
+        ],
+        "fingerprints": {
+          "deps": "2e0f714e8c4d05437580d652f1d1d428f9708d9c9850b262cda61953e40761fd"
+        },
+        "pass": false
+      }
+    ]
+  }
+}

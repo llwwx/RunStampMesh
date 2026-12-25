@@ -1,0 +1,26 @@
+{
+  "reference": {
+    "seed": 42,
+    "deps": {
+      "numpy": "2.0",
+      "torch": "2.5"
+    }
+  },
+  "required_equal": [
+    "seed",
+    "deps"
+  ],
+  "runs": [
+    {
+      "id": "repeat",
+      "provenance": {
+        "seed": 42,
+        "deps": {
+          "torch": "2.5",
+          "numpy": "2.0"
+        },
+        "host": "other"
+      }
+    }
+  ]
+}
