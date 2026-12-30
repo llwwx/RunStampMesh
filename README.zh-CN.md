@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="RunStampMesh · 可复现运行的配置与环境字段指纹检查" width="100%">
-
-**精确核对运行来源中的关键字段，忽略无关的主机变化。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/RunStampMesh/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="RunStampMesh · 只对照决定复现的配置" width="100%">
+
+**指定嵌套键和列表下标，比对每次运行与基准配置，定位缺失或变动的字段。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 一次复现实验只换了主机，框架和种子保持不变。另一次更新了框架，还缺少首个种子。只比较这两个指定字段即可区分两种情况。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python runstampmesh.py examples/selectors.json --json
@@ -22,11 +18,20 @@ python runstampmesh.py examples/selectors.json --json
 
 [输入](examples/selectors.json) → [完整报告](examples/selectors.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="rerun 更换主机后仍通过。drift 将框架从 2.5 改成 2.6，还缺少第一个种子。" width="100%">
+
+> 只选择必须固定的字段。本例允许主机变化，框架和第一个种子必须与基准一致。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"runs":2,"flagged_runs":1,"required_fields":2}
 ```
+
+</details>
 
 ## 通过别名选择嵌套字段
 
@@ -40,7 +45,9 @@ python runstampmesh.py examples/selectors.json --json
 - 复跑使用了不同种子。
 - 机器相关字段掩盖关键差异。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged_runs" width="100%">
+## 工作原理
+
+逐字段将来源信息序列化为键名有序的 JSON，再对照基线比较指纹，区分字段缺失与值变化。未选中的字段可以不同。
 
 ## 快速开始
 
@@ -58,11 +65,7 @@ runstampmesh examples/clean.json --json
 runstampmesh examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="RunStampMesh 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-逐字段将来源信息序列化为键名有序的 JSON，再对照基线比较指纹，区分字段缺失与值变化。未选中的字段可以不同。
+<img src="assets/demo.zh-CN.svg" alt="RunStampMesh 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -143,6 +146,8 @@ runstampmesh [-h] [--version] [--json] input
 按规范化后的 JSON 表示精确比较，例如 `1` 和 `1.0` 的指纹不同。只使用非敏感信息。取值范围很小的敏感字段即使只公开指纹，也可能泄露原值。指纹一致不能证明运行是确定性的。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

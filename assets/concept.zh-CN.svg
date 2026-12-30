@@ -1,39 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>RunStampMesh · 依赖版本悄然变化。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">依赖版本悄然变化。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged_runs</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">runs</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_fields</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged_runs</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">runs</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">required_fields</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">只对照决定复现的配置</title>
+<desc id="desc">rerun 更换主机后仍通过。drift 将框架从 2.5 改成 2.6，还缺少第一个种子。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#191c35" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#f1f2ff" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >选择两个字段，发现一次运行偏差</text>
+<text x="1156.0" y="54.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >selectors.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#46495f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45.0" y="130.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >选择路径</text>
+<text x="550.0" y="130.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >基准</text>
+<text x="796.0" y="130.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >rerun</text>
+<text x="1050.0" y="130.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >drift</text>
+<path d="M45.00 211.00 L1151.00 211.00" fill="none" stroke="#46495f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45.0" y="189.0" fill="#f1f2ff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >deps.torch</text>
+<text x="550.0" y="188.0" fill="#f1f2ff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2.5</text>
+<rect x="704.00" y="157.00" width="184.00" height="46.00" rx="5" fill="#243247" stroke="none" stroke-width="1" />
+<text x="796.0" y="188.0" fill="#7ee6db" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2.5</text>
+<rect x="958.00" y="157.00" width="184.00" height="46.00" rx="5" fill="#312c3e" stroke="none" stroke-width="1" />
+<text x="1050.0" y="188.0" fill="#f7af89" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >2.6</text>
+<path d="M45.00 278.00 L1151.00 278.00" fill="none" stroke="#46495f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45.0" y="256.0" fill="#f1f2ff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >seeds[0]</text>
+<text x="550.0" y="255.0" fill="#f1f2ff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >42</text>
+<rect x="704.00" y="224.00" width="184.00" height="46.00" rx="5" fill="#243247" stroke="none" stroke-width="1" />
+<text x="796.0" y="255.0" fill="#7ee6db" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >42</text>
+<rect x="958.00" y="224.00" width="184.00" height="46.00" rx="5" fill="#312c3e" stroke="none" stroke-width="1" />
+<text x="1050.0" y="255.0" fill="#f7af89" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >缺失</text>
+<path d="M45.00 345.00 L1151.00 345.00" fill="none" stroke="#46495f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45.0" y="323.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="610" text-anchor="start" letter-spacing="0" xml:space="preserve" >deps.host</text>
+<text x="213.0" y="323.0" fill="#bdbfcf" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="18.00" font-weight="540" text-anchor="start" letter-spacing="0" xml:space="preserve" >未比较</text>
+<text x="550.0" y="322.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >A</text>
+<text x="796.0" y="322.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >B</text>
+<text x="1050.0" y="322.0" fill="#bdbfcf" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="640" text-anchor="middle" letter-spacing="0" xml:space="preserve" >—</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#f1f2ff" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#191c35" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >只为选中的叶节点计算指纹</text>
+<text x="1154.0" y="413.0" fill="#191c35" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >flagged_runs   1 / 2</text>
 </svg>

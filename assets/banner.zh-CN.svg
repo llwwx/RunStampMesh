@@ -1,27 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>RunStampMesh · 可复现运行的配置与环境字段指纹检查</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">深度学习训练诊断</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">RunStampMesh</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">可复现运行的配置与环境字段指纹检查</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">flagged_runs</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">RunStampMesh</title>
+<desc id="desc">只对照决定复现的配置</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#191c35" stroke="none" stroke-width="1" />
+<g transform="translate(941 176) rotate(-36) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="213.00" ry="66.00" fill="none" stroke="#46416a" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-31) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="212.00" ry="67.10" fill="none" stroke="#4a446e" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-26) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="211.00" ry="68.20" fill="none" stroke="#4e4772" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-21) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="210.00" ry="69.30" fill="none" stroke="#514a76" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-16) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="209.00" ry="70.40" fill="none" stroke="#544d7a" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-11) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="208.00" ry="71.50" fill="none" stroke="#584f7e" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-6) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="207.00" ry="72.60" fill="none" stroke="#5c5282" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(-1) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="206.00" ry="73.70" fill="none" stroke="#5f5586" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(4) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="205.00" ry="74.80" fill="none" stroke="#63588a" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(9) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="204.00" ry="75.90" fill="none" stroke="#665b8e" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(14) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="203.00" ry="77.00" fill="none" stroke="#6a5e92" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(19) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="202.00" ry="78.10" fill="none" stroke="#6d6196" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(24) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="201.00" ry="79.20" fill="none" stroke="#70649a" stroke-width="1.25" />
+</g>
+<g transform="translate(941 176) rotate(29) scale(1)">
+<ellipse cx="0.00" cy="0.00" rx="200.00" ry="80.30" fill="none" stroke="#74669e" stroke-width="1.25" />
+</g>
+<path d="M756.00 103.00 L830.00 222.00" fill="none" stroke="#c8abff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M830.00 222.00 L921.00 78.00" fill="none" stroke="#7ee6db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M830.00 222.00 L956.00 176.00" fill="none" stroke="#7ee6db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M921.00 78.00 L956.00 176.00" fill="none" stroke="#c8abff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M956.00 176.00 L1027.00 263.00" fill="none" stroke="#7ee6db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M956.00 176.00 L1106.00 128.00" fill="none" stroke="#7ee6db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1027.00 263.00 L1136.00 183.00" fill="none" stroke="#c8abff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1106.00 128.00 L1136.00 183.00" fill="none" stroke="#7ee6db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="756.00" cy="103.00" r="22.00" fill="#2f485a" stroke="none" stroke-width="1" />
+<circle cx="756.00" cy="103.00" r="11.00" fill="#191c35" stroke="#7ee6db" stroke-width="2" />
+<circle cx="756.00" cy="103.00" r="5.00" fill="#7ee6db" stroke="none" stroke-width="1" />
+<circle cx="830.00" cy="222.00" r="22.00" fill="#403b61" stroke="none" stroke-width="1" />
+<circle cx="830.00" cy="222.00" r="11.00" fill="#191c35" stroke="#c8abff" stroke-width="2" />
+<circle cx="830.00" cy="222.00" r="5.00" fill="#c8abff" stroke="none" stroke-width="1" />
+<circle cx="921.00" cy="78.00" r="22.00" fill="#4a3c47" stroke="none" stroke-width="1" />
+<circle cx="921.00" cy="78.00" r="11.00" fill="#191c35" stroke="#f7af89" stroke-width="2" />
+<circle cx="921.00" cy="78.00" r="5.00" fill="#f7af89" stroke="none" stroke-width="1" />
+<circle cx="956.00" cy="176.00" r="22.00" fill="#2f485a" stroke="none" stroke-width="1" />
+<circle cx="956.00" cy="176.00" r="11.00" fill="#191c35" stroke="#7ee6db" stroke-width="2" />
+<circle cx="956.00" cy="176.00" r="5.00" fill="#7ee6db" stroke="none" stroke-width="1" />
+<circle cx="1027.00" cy="263.00" r="22.00" fill="#403b61" stroke="none" stroke-width="1" />
+<circle cx="1027.00" cy="263.00" r="11.00" fill="#191c35" stroke="#c8abff" stroke-width="2" />
+<circle cx="1027.00" cy="263.00" r="5.00" fill="#c8abff" stroke="none" stroke-width="1" />
+<circle cx="1106.00" cy="128.00" r="22.00" fill="#4a3c47" stroke="none" stroke-width="1" />
+<circle cx="1106.00" cy="128.00" r="11.00" fill="#191c35" stroke="#f7af89" stroke-width="2" />
+<circle cx="1106.00" cy="128.00" r="5.00" fill="#f7af89" stroke="none" stroke-width="1" />
+<circle cx="1136.00" cy="183.00" r="22.00" fill="#2f485a" stroke="none" stroke-width="1" />
+<circle cx="1136.00" cy="183.00" r="11.00" fill="#191c35" stroke="#7ee6db" stroke-width="2" />
+<circle cx="1136.00" cy="183.00" r="5.00" fill="#7ee6db" stroke="none" stroke-width="1" />
+<text x="54.0" y="61.0" fill="#7ee6db" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >复现实验  /  选择路径</text>
+<text x="50.0" y="165.0" fill="#f1f2ff" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="80.00" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >RunStampMesh</text>
+<text x="50.0" y="224.0" fill="#f1f2ff" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="35.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >只对照决定复现的配置</text>
+<text x="54.0" y="302.0" fill="#c8abff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >deps.torch   +   seeds[0]</text>
 </svg>

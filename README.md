@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="RunStampMesh · Compare reproducibility fingerprints without printing raw configuration values." width="100%">
-
-**Compare selected provenance fields while ignoring unrelated host changes.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/RunStampMesh/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="RunStampMesh · Compare the settings that matter" width="100%">
+
+**Compare nested run metadata against a reference, selecting exact keys and list indices to flag missing or changed settings.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 One repeat moved hosts but kept its framework and seed. Another changed the framework and lost the first seed. Compare only the two selected leaves of the configuration tree.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python runstampmesh.py examples/selectors.json --json
@@ -22,11 +18,20 @@ python runstampmesh.py examples/selectors.json --json
 
 [Input](examples/selectors.json) → [Full report](examples/selectors.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="The rerun changes hosts and passes. The drift run changes the framework from 2.5 to 2.6 and has no first seed." width="100%">
+
+> Keep selectors narrow. Here the host is free to change, while the framework and first seed must match the reference.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"runs":2,"flagged_runs":1,"required_fields":2}
 ```
+
+</details>
 
 ## Selecting nested fields by alias
 
@@ -40,7 +45,9 @@ The second run reports `changed: ["framework"]` and `missing: ["first_seed"]`. R
 - A repeat uses a different seed.
 - Machine-specific fields obscure the real difference.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flagged_runs" width="100%">
+## How it works
+
+Canonical JSON fingerprints each declared provenance field independently; identify divergent fields and omissions against a registered baseline. Allows intentional differences only outside the required equality list.
 
 ## Quick start
 
@@ -58,11 +65,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 runstampmesh examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="RunStampMesh terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Canonical JSON fingerprints each declared provenance field independently; identify divergent fields and omissions against a registered baseline. Allows intentional differences only outside the required equality list.
+<img src="assets/demo.svg" alt="RunStampMesh terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -143,6 +146,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Exact JSON identity (numeric representation matters). Use non-secret provenance only: digests of low-entropy secrets can be brute-forced. Matching fingerprints do not prove deterministic execution.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
