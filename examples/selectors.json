@@ -1,0 +1,44 @@
+{
+  "reference": {
+    "deps": {
+      "torch": "2.5",
+      "host": "A"
+    },
+    "seeds": [
+      42
+    ]
+  },
+  "required_paths": {
+    "framework": [
+      "deps",
+      "torch"
+    ],
+    "first_seed": [
+      "seeds",
+      0
+    ]
+  },
+  "runs": [
+    {
+      "id": "rerun",
+      "provenance": {
+        "deps": {
+          "torch": "2.5",
+          "host": "B"
+        },
+        "seeds": [
+          42
+        ]
+      }
+    },
+    {
+      "id": "drift",
+      "provenance": {
+        "deps": {
+          "torch": "2.6"
+        },
+        "seeds": []
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="RunStampMesh · Compare reproducibility fingerprints without printing raw configuration values." width="100%">
 
-**Compare reproducibility fingerprints without printing raw configuration values.**
+**Compare selected provenance fields while ignoring unrelated host changes.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+One repeat moved hosts but kept its framework and seed. Another changed the framework and lost the first seed. Compare only the two selected leaves of the configuration tree.
+
+```bash
+python runstampmesh.py examples/selectors.json --json
+```
+
+[Input](examples/selectors.json) → [Full report](examples/selectors.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"runs":2,"flagged_runs":1,"required_fields":2}
+```
+
+## Selecting nested fields by alias
+
+Use `required_paths` to map a report alias to a nonempty path. Strings select literal object keys, including dots. Nonnegative integers select zero-based array positions. An explicit null is a value. Missing keys, out-of-range indices and wrong containers count as missing in a run and invalidate the reference. Aliases must be distinct from names in `required_equal`.
+
+The second run reports `changed: ["framework"]` and `missing: ["first_seed"]`. Reports contain aliases, run IDs and fingerprints. Treat these as potentially sensitive. Use only non-secret metadata and check reproducibility separately.
 
 ## Why RunStampMesh?
 
@@ -82,7 +104,7 @@ runstampmesh examples/clean.json --json > report.json
 
 ## Input and output
 
-reference object and runs [{id,provenance:object}]; required_equal list of unique nonempty top-level fields; all required fields must exist on every run.
+reference object and runs [{id,provenance:object}]; Optional `required_equal` lists unique top-level fields. Supply at least one selector across it and `required_paths`. Every selector must resolve for each run.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

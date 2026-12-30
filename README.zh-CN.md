@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="RunStampMesh · 可复现运行的配置与环境字段指纹检查" width="100%">
 
-**可复现运行的配置与环境字段指纹检查**
+**精确核对运行来源中的关键字段，忽略无关的主机变化。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+一次复现实验只换了主机，框架和种子保持不变。另一次更新了框架，还缺少首个种子。只比较这两个指定字段即可区分两种情况。
+
+```bash
+python runstampmesh.py examples/selectors.json --json
+```
+
+[输入](examples/selectors.json) → [完整报告](examples/selectors.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"runs":2,"flagged_runs":1,"required_fields":2}
+```
+
+## 通过别名选择嵌套字段
+
+用 `required_paths` 将报告别名映射到非空路径。字符串逐字选对象键，键内的点号不会被拆分。非负整数从 0 开始索引数组。显式 `null` 是有效值。缺键、越界或容器类型错误，在运行记录中记为缺失，在基线中则视为输入错误。别名不能与 `required_equal` 中的字段重名。
+
+第二次运行报告 `changed: ["framework"]` 和 `missing: ["first_seed"]`。报告包含别名、运行 ID 与指纹，仍可能涉及敏感信息。请只使用非机密元数据，另行验证实验是否可复现。
 
 ## 为什么用 RunStampMesh
 
@@ -40,7 +62,7 @@ runstampmesh examples/flagged.json
 
 ## 工作原理
 
-reference 与 runs 中的 provenance 必须具备 required_equal 列出的顶层字段。按精确 JSON 表示比较指纹。
+reference 与 runs 中的 provenance 须能定位 required_equal 指定的顶层字段及 required_paths 指定的路径，至少指定一项。按精确 JSON 表示比较指纹。
 
 ## 集成示例
 

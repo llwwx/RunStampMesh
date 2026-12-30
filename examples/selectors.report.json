@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "runs": 2,
+    "flagged_runs": 1,
+    "required_fields": 2
+  },
+  "details": {
+    "reference_fingerprints": {
+      "first_seed": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+      "framework": "23c65e1c85c1665e790e41adec6896a2f5353e09cce2f75bb0307c5670a93035"
+    },
+    "runs": [
+      {
+        "id": "rerun",
+        "missing": [],
+        "changed": [],
+        "fingerprints": {
+          "first_seed": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049",
+          "framework": "23c65e1c85c1665e790e41adec6896a2f5353e09cce2f75bb0307c5670a93035"
+        },
+        "pass": true
+      },
+      {
+        "id": "drift",
+        "missing": [
+          "first_seed"
+        ],
+        "changed": [
+          "framework"
+        ],
+        "fingerprints": {
+          "framework": "664056ec994fc3cca7bc366dfa75001b77b06f915710e16ba5a7b1112633f9cc"
+        },
+        "pass": false
+      }
+    ]
+  }
+}
