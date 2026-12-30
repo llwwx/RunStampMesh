@@ -62,7 +62,7 @@ runstampmesh examples/flagged.json
 
 ## 工作原理
 
-reference 与 runs 中的 provenance 须能定位 required_equal 指定的顶层字段及 required_paths 指定的路径，至少指定一项。按精确 JSON 表示比较指纹。
+逐字段将来源信息序列化为键名有序的 JSON，再对照基线比较指纹，区分字段缺失与值变化。未选中的字段可以不同。
 
 ## 集成示例
 
@@ -104,7 +104,7 @@ runstampmesh examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`reference` 为基线对象。`runs` 的每项包含唯一 `id` 和对象 `provenance`。可用 `required_equal` 列出不重复的顶层字段，或用 `required_paths` 指定嵌套字段。两者合计至少选择一项，每条运行记录都应能解析所有选择项。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -140,7 +140,7 @@ runstampmesh [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅提供非敏感信息，指纹相同不保证结果可重复。
+按规范化后的 JSON 表示精确比较，例如 `1` 和 `1.0` 的指纹不同。只使用非敏感信息。取值范围很小的敏感字段即使只公开指纹，也可能泄露原值。指纹一致不能证明运行是确定性的。
 
 ## 开发验证
 
